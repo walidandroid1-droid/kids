@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيت الأعداد السحري 🏠✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .character {
+            font-size: 4em;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+        }
+        
+        .section-title {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .house-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .floor {
+            background: linear-gradient(145deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 25px;
+            min-width: 150px;
+            text-align: center;
+            color: white;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+        
+        .floor:nth-child(2) {
+            background: linear-gradient(145deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+        }
+        
+        .floor:nth-child(3) {
+            background: linear-gradient(145deg, #43e97b 0%, #38f9d7 100%);
+            box-shadow: 0 10px 30px rgba(67, 233, 123, 0.4);
+        }
+        
+        .floor:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+        
+        .floor-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .floor-value {
+            font-size: 2.5em;
+            font-weight: 900;
+        }
+        
+        .floor-name {
+            font-size: 1.2em;
+            margin-top: 5px;
+        }
+        
+        .arrow {
+            font-size: 2em;
+            color: #764ba2;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .game-area {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 25px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .question-box {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .input-area {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .number-input {
+            width: 100px;
+            height: 80px;
+            font-size: 2em;
+            text-align: center;
+            border: 4px solid #ddd;
+            border-radius: 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .number-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .btn {
+            background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.5);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        
+        .score-board {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #764ba2;
+            z-index: 100;
+        }
+        
+        .score-board span {
+            color: #f5576c;
+            font-size: 1.3em;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .visual-aid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .block-group {
+            text-align: center;
+        }
+        
+        .block {
+            width: 60px;
+            height: 60px;
+            margin: 5px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .hundreds { background: linear-gradient(145deg, #f093fb 0%, #f5576c 100%); }
+        .tens { background: linear-gradient(145deg, #4facfe 0%, #00f2fe 100%); }
+        .ones { background: linear-gradient(145deg, #43e97b 0%, #38f9d7 100%); }
+        
+        .legend {
+            margin-top: 10px;
+            font-weight: 700;
+            color: #555;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5em;
+            pointer-events: none;
+            animation: celebrate 1s ease-out forwards;
+            z-index: 1000;
+        }
+        
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2) rotate(360deg); opacity: 0; }
+        }
+        
+        .hint-box {
+            background: #fff3cd;
+            border-right: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2em; }
+            .floor { min-width: 100px; padding: 15px; }
+            .floor-value { font-size: 1.8em; }
+            .number-input { width: 70px; height: 60px; font-size: 1.5em; }
+            .score-board { position: relative; top: 0; left: 0; margin-bottom: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="score-board">
+        ⭐ النقاط: <span id="score">0</span>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="character">🏠</div>
+            <h1>بيت الأعداد السحري</h1>
+            <p>تعلم معنا تحويل الأعداد بطريقة ممتعة!</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('learn')">📚 تعلم</button>
+            <button class="tab" onclick="showTab('practice1')">🎮 تحويل للصيغة القياسية</button>
+            <button class="tab" onclick="showTab('practice2')">🎯 تحويل للتفكيك</button>
+        </div>
+        
+        <!-- Learn Tab -->
+        <div id="learn" class="tab-content active">
+            <div class="card">
+                <h2 class="section-title">🏗️ طوابق البيت</h2>
+                <p style="font-size: 1.2em; margin-bottom: 20px; color: #555;">
+                    كل عدد مثل بيت له ثلاث طوابق. لنكتشفها معاً!
+                </p>
+                
+                <div class="house-container">
+                    <div class="floor" onclick="animateFloor(this)">
+                        <div class="floor-label">الطابق الثاني</div>
+                        <div class="floor-value">100-900</div>
+                        <div class="floor-name">المئات (هم)</div>
+                    </div>
+                    <div class="floor" onclick="animateFloor(this)">
+                        <div class="floor-label">الطابق الأول</div>
+                        <div class="floor-value">10-90</div>
+                        <div class="floor-name">العشرات (دكم)</div>
+                    </div>
+                    <div class="floor" onclick="animateFloor(this)">
+                        <div class="floor-label">الطابق الأرضي</div>
+                        <div class="floor-value">0-9</div>
+                        <div class="floor-name">الآحاد (م)</div>
+                    </div>
+                </div>
+                
+                <div class="hint-box">
+                    💡 <strong>تذكر:</strong> عندما نكتب العدد، ننزل من فوق لتحت: المئات ← العشرات ← الآحاد
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title">🧮 مثال توضيحي</h2>
+                <div class="question-box" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); color: white;">
+                    3 هم + 1 دكم = ؟
+                </div>
+                
+                <div class="visual-aid">
+                    <div class="block-group">
+                        <div class="block hundreds">3</div>
+                        <div class="legend">هم = 300</div>
+                    </div>
+                    <div style="font-size: 2em; color: #764ba2;">+</div>
+                    <div class="block-group">
+                        <div class="block tens">1</div>
+                        <div class="legend">دكم = 10</div>
+                    </div>
+                    <div style="font-size: 2em; color: #764ba2;">=</div>
+                    <div class="block-group">
+                        <div style="font-size: 3em; color: #764ba2; font-weight: 900;">310</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px; font-size: 1.3em; color: #764ba2;">
+                    نجمع: 300 + 10 + 0 = <strong>310</strong> ✨
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title">🎯 العكس: تفكيك العدد</h2>
+                <div class="question-box" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #764ba2;">
+                    170م = ؟
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 1.3em;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2em; color: #f5576c; font-weight: 900;">1</div>
+                            <div>في خانة المئات</div>
+                            <div style="color: #f5576c; font-weight: 700;">= 1 هم</div>
+                        </div>
+                        <div style="font-size: 2em;">➕</div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2em; color: #00f2fe; font-weight: 900;">7</div>
+                            <div>في خانة العشرات</div>
+                            <div style="color: #00f2fe; font-weight: 700;">= 7 دكم</div>
+                        </div>
+                        <div style="font-size: 2em;">➕</div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2em; color: #38f9d7; font-weight: 900;">0</div>
+                            <div>في خانة الآحاد</div>
+                            <div style="color: #38f9d7; font-weight: 700;">= 0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; font-size: 1.5em; color: #764ba2; font-weight: 700;">
+                    الجواب: 1 هم و 7 دكم 🎉
+                </div>
+            </div>
+        </div>
+        
+        <!-- Practice 1: Decomposed to Standard -->
+        <div id="practice1" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">🎮 حول إلى الصيغة القياسية</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress1"></div>
+                </div>
+                
+                <div class="game-area">
+                    <div class="question-box" id="question1">
+                        جارٍ التحميل...
+                    </div>
+                    
+                    <div class="visual-aid" id="visual1"></div>
+                    
+                    <div class="input-area">
+                        <input type="number" class="number-input" id="ans1" placeholder="؟" min="0" max="999">
+                        <span style="font-size: 1.5em; color: #764ba2; align-self: center;">م</span>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <button class="btn" onclick="checkAnswer1()">✓ تحقق</button>
+                        <button class="btn" onclick="newQuestion1()" style="background: linear-gradient(145deg, #f093fb 0%, #f5576c 100%); margin-right: 10px;">↻ سؤال جديد</button>
+                    </div>
+                    
+                    <div id="feedback1" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Practice 2: Standard to Decomposed -->
+        <div id="practice2" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">🎯 حول إلى التفكيك</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress2"></div>
+                </div>
+                
+                <div class="game-area">
+                    <div class="question-box" id="question2">
+                        جارٍ التحميل...
+                    </div>
+                    
+                    <div class="input-area" style="flex-direction: column; align-items: center;">
+                        <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                            <input type="number" class="number-input" id="ans2-h" placeholder="؟" min="0" max="9">
+                            <span style="font-size: 1.3em; color: #764ba2;">هم و</span>
+                            <input type="number" class="number-input" id="ans2-t" placeholder="؟" min="0" max="9">
+                            <span style="font-size: 1.3em; color: #764ba2;">دكم</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <button class="btn" onclick="checkAnswer2()">✓ تحقق</button>
+                        <button class="btn" onclick="newQuestion2()" style="background: linear-gradient(145deg, #f093fb 0%, #f5576c 100%); margin-right: 10px;">↻ سؤال جديد</button>
+                    </div>
+                    
+                    <div id="feedback2" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+        
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'practice1') newQuestion1();
+            if (tabName === 'practice2') newQuestion2();
+        }
+        
+        // Score and progress
+        let score = 0;
+        let correct1 = 0, total1 = 0;
+        let correct2 = 0, total2 = 0;
+        
+        function updateScore(points) {
+            score += points;
+            document.getElementById('score').textContent = score;
+            createCelebration();
+        }
+        
+        function createCelebration() {
+            const emojis = ['🎉', '⭐', '✨', '🎊', '🏆'];
+            const div = document.createElement('div');
+            div.className = 'celebration';
+            div.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 1000);
+        }
+        
+        function animateFloor(element) {
+            element.style.transform = 'scale(1.2) rotate(5deg)';
+            setTimeout(() => {
+                element.style.transform = '';
+            }, 300);
+        }
+        
+        // Practice 1: Decomposed to Standard
+        let currentH, currentT, currentO;
+        
+        function newQuestion1() {
+            currentH = Math.floor(Math.random() * 9) + 1;
+            currentT = Math.floor(Math.random() * 10);
+            currentO = Math.floor(Math.random() * 10);
+            
+            const parts = [];
+            if (currentH > 0) parts.push(`${currentH} هم`);
+            if (currentT > 0) parts.push(`${currentT} دكم`);
+            if (currentO > 0) parts.push(`${currentO}م`);
+            
+            document.getElementById('question1').innerHTML = parts.join(' + ') + ' = ؟';
+            document.getElementById('ans1').value = '';
+            document.getElementById('feedback1').style.display = 'none';
+            
+            // Visual aid
+            const visual = document.getElementById('visual1');
+            visual.innerHTML = '';
+            
+            if (currentH > 0) {
+                visual.innerHTML += `<div class="block-group"><div class="block hundreds">${currentH}</div><div class="legend">هم</div></div>`;
+            }
+            if (currentT > 0) {
+                visual.innerHTML += `<div class="block-group"><div class="block tens">${currentT}</div><div class="legend">دكم</div></div>`;
+            }
+            if (currentO > 0) {
+                visual.innerHTML += `<div class="block-group"><div class="block ones">${currentO}</div><div class="legend">م</div></div>`;
+            }
+        }
+        
+        function checkAnswer1() {
+            const userAns = parseInt(document.getElementById('ans1').value);
+            const correct = currentH * 100 + currentT * 10 + currentO;
+            const feedback = document.getElementById('feedback1');
+            
+            total1++;
+            
+            if (userAns === correct) {
+                correct1++;
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `🎉 أحسنت! الجواب الصحيح هو ${correct}<br><small>${currentH} × 100 + ${currentT} × 10 + ${currentO} = ${correct}</small>`;
+                updateScore(10);
+            } else {
+                feedback.className = 'feedback wrong';
+                feedback.innerHTML = `❌ حاول مرة أخرى! التلميح: ${currentH} هم = ${currentH * 100}، ${currentT} دكم = ${currentT * 10}`;
+            }
+            
+            feedback.style.display = 'block';
+            document.getElementById('progress1').style.width = (correct1 / Math.max(total1, 5) * 100) + '%';
+        }
+        
+        // Practice 2: Standard to Decomposed
+        let currentNum2;
+        
+        function newQuestion2() {
+            currentNum2 = Math.floor(Math.random() * 900) + 100;
+            document.getElementById('question2').innerHTML = `${currentNum2}م = ؟`;
+            document.getElementById('ans2-h').value = '';
+            document.getElementById('ans2-t').value = '';
+            document.getElementById('feedback2').style.display = 'none';
+        }
+        
+        function checkAnswer2() {
+            const userH = parseInt(document.getElementById('ans2-h').value) || 0;
+            const userT = parseInt(document.getElementById('ans2-t').value) || 0;
+            const correctH = Math.floor(currentNum2 / 100);
+            const correctT = Math.floor((currentNum2 % 100) / 10);
+            const feedback = document.getElementById('feedback2');
+            
+            total2++;
+            
+            if (userH === correctH && userT === correctT) {
+                correct2++;
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `🎉 ممتاز! ${currentNum2} = ${correctH} هم و ${correctT} دكم`;
+                updateScore(10);
+            } else {
+                feedback.className = 'feedback wrong';
+                const numStr = currentNum2.toString();
+                feedback.innerHTML = `❌ ليس بالضبط! الرقم ${numStr[0]} في خانة المئات (هم)، والرقم ${numStr[1]} في خانة العشرات (دكم)`;
+            }
+            
+            feedback.style.display = 'block';
+            document.getElementById('progress2').style.width = (correct2 / Math.max(total2, 5) * 100) + '%';
+        }
+        
+        // Initialize
+        newQuestion1();
+        newQuestion2();
+        
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('practice1').classList.contains('active')) {
+                    checkAnswer1();
+                } else if (document.getElementById('practice2').classList.contains('active')) {
+                    checkAnswer2();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
